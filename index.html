@@ -439,10 +439,10 @@
   }
   .menu-row {
     padding: 14px 0 13px;
+    border-top: 1px solid var(--line-soft);
     animation: itemIn 0.24s ease both;
   }
-  .menu-row + .menu-row { border-top: 1px solid var(--line-soft); }
-  .menu-row[hidden] + .menu-row { border-top: 0; }
+  .menu-row.is-first { border-top: 0; }
   @keyframes itemIn {
     from { opacity: 0; transform: translateY(4px); }
     to { opacity: 1; transform: translateY(0); }
@@ -1307,7 +1307,7 @@
 
       <div class="menu-card">
         <ul class="menu-list" id="menuList">
-          <li class="menu-row menu-row--feature" data-cat="brow">
+          <li class="menu-row menu-row--feature is-first" data-cat="brow">
             <div class="menu-row-top">
               <h3 class="menu-name">윤곽핏 수지기법 눈썹</h3>
               <p class="menu-price">200,000<small>원</small></p>
@@ -1619,6 +1619,14 @@
   /* Menu category filter */
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
   var items = Array.prototype.slice.call(document.querySelectorAll('.menu-row'));
+  function markFirstRow() {
+    var seen = false;
+    items.forEach(function (it) {
+      var first = !it.hidden && !seen;
+      if (first) { seen = true; }
+      it.classList.toggle('is-first', first);
+    });
+  }
   tabs.forEach(function (tab) {
     tab.addEventListener('click', function () {
       var f = tab.getAttribute('data-filter');
@@ -1636,6 +1644,7 @@
           it.style.animation = '';
         }
       });
+      markFirstRow();
     });
   });
 
