@@ -246,6 +246,36 @@
   .hero-class-link:active { transform: scale(0.97); }
   .hero-class-link .chev { font-size: 16px; line-height: 1; color: var(--accent); }
 
+  /* ───────── Top event bar ───────── */
+  .event-bar {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 44px;
+    margin: 0 0 10px;
+    padding: 10px 15px;
+    border-radius: 16px;
+    background: var(--surface-soft);
+    border: 1px solid var(--line-strong);
+    color: var(--accent-deep);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.55;
+    text-decoration: none;
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+  .event-bar:hover { background: var(--accent-soft); }
+  .event-bar:active { transform: scale(0.99); }
+  .event-bar-dot {
+    flex: 0 0 auto;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .event-bar-date { font-weight: 700; color: var(--accent-deep); }
+  .event-bar-more { font-weight: 700; color: var(--accent); white-space: nowrap; }
+
   /* ───────── Buttons ───────── */
   .btn {
     display: inline-flex;
@@ -393,36 +423,61 @@
     color: #FFFFFF;
   }
 
+  .menu-card {
+    --menu-pad: 17px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    padding: 2px var(--menu-pad);
+    overflow: hidden;
+  }
   .menu-list {
     list-style: none;
     margin: 0;
     padding: 0;
-    display: grid;
-    gap: 10px;
   }
-  .menu-item {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    padding: 15px 15px 15px 17px;
-    box-shadow: var(--shadow-sm);
-    transition: border-color 0.15s ease, transform 0.15s ease;
+  .menu-row {
+    padding: 14px 0 13px;
     animation: itemIn 0.24s ease both;
   }
-  .menu-item:hover { border-color: var(--line-strong); }
+  .menu-row + .menu-row { border-top: 1px solid var(--line-soft); }
+  .menu-row[hidden] + .menu-row { border-top: 0; }
   @keyframes itemIn {
     from { opacity: 0; transform: translateY(4px); }
     to { opacity: 1; transform: translateY(0); }
   }
-  .menu-item--feature {
-    background: linear-gradient(180deg, #FBF8FE 0%, #FFFFFF 70%);
-    border-color: var(--line-strong);
+  .menu-row--feature {
+    margin: 0 calc(var(--menu-pad) * -1);
+    padding-left: var(--menu-pad);
+    padding-right: var(--menu-pad);
+    background: linear-gradient(90deg, rgba(229, 220, 240, 0.42) 0%, rgba(229, 220, 240, 0) 78%);
   }
-  .menu-main { flex: 1 1 auto; min-width: 0; }
-  .menu-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
+  .menu-row-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .menu-name {
+    margin: 0;
+    min-width: 0;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .menu-note {
+    margin: 4px 0 0;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--ink-muted);
+  }
+  .menu-note .tag {
+    margin-right: 5px;
+    vertical-align: 2px;
+  }
   .tag {
     display: inline-flex;
     align-items: center;
@@ -435,34 +490,24 @@
     line-height: 1.45;
     color: var(--accent-deep);
     letter-spacing: 0.01em;
+    white-space: nowrap;
   }
   .tag--sig {
     background: var(--accent);
     border-color: var(--accent);
     color: #FFFFFF;
   }
-  .menu-name {
-    margin: 0;
-    font-size: 15.5px;
-    font-weight: 700;
-    line-height: 1.45;
-    letter-spacing: -0.01em;
-    color: var(--ink);
-  }
-  .menu-desc {
-    margin: 5px 0 0;
-    font-size: 14.5px;
-    line-height: 1.62;
-    color: var(--ink-muted);
-  }
   .menu-price {
-    margin: 8px 0 0;
-    font-size: 17px;
+    flex: 0 0 auto;
+    margin: 0;
+    font-size: 16.5px;
     font-weight: 700;
-    line-height: 1.2;
+    line-height: 1.3;
     letter-spacing: -0.01em;
     color: var(--accent);
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    text-align: right;
   }
   .menu-price small {
     font-size: 12.5px;
@@ -470,17 +515,171 @@
     margin-left: 1px;
     color: var(--accent);
   }
-  .menu-illu {
+
+  /* ───────── Featured treatments carousel ───────── */
+  .feat-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .feat-head .sec-head { margin: 0; flex: 1 1 auto; min-width: 0; }
+  .feat-head .sec-rule { margin-bottom: 12px; }
+  .feat-count {
     flex: 0 0 auto;
-    align-self: center;
+    padding-top: 4px;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .carousel {
+    --card-w: 80%;
+    --gap: 12px;
+    display: flex;
+    gap: var(--gap);
+    min-width: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 6px 0 14px;
+  }
+  .carousel::-webkit-scrollbar { display: none; }
+  .carousel::after {
+    content: "";
+    flex: 0 0 calc(100% - var(--card-w) - var(--gap));
+    scroll-snap-align: none;
+  }
+  .feat-card {
+    flex: 0 0 var(--card-w);
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    scroll-snap-align: start;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 17px 18px;
+    box-shadow: var(--shadow-sm);
+  }
+  .feat-card--sig { border-color: var(--line-strong); }
+  .feat-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 68px;
+  }
+  .feat-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-top: 3px;
+  }
+  .feat-num {
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .feat-visual {
+    flex: 0 0 auto;
+    width: 92px;
+    height: 68px;
+    margin: -4px -2px 0 0;
+    display: grid;
+    place-items: center;
+  }
+  .feat-illu {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
     mix-blend-mode: multiply;
-    border-radius: 12px;
     pointer-events: none;
     user-select: none;
   }
-  .menu-illu--brow { width: 108px; }
-  .menu-illu--lash { width: 72px; }
-  .menu-illu--set  { width: 78px; }
+  .feat-stamp {
+    width: 58px;
+    height: 58px;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 1px;
+    border-radius: 18px;
+    background: var(--accent-wash);
+    border: 1px solid var(--line-strong);
+    line-height: 1.15;
+  }
+  .feat-stamp span { font-size: 10.5px; font-weight: 600; color: var(--accent); }
+  .feat-stamp strong { font-size: 14.5px; font-weight: 700; color: var(--accent-deep); }
+  .feat-name {
+    margin: 6px 0 0;
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .feat-price {
+    margin: 6px 0 0;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .feat-price small {
+    font-size: 13px;
+    font-weight: 600;
+    margin-left: 1px;
+    color: var(--accent);
+  }
+  .feat-desc {
+    margin: 8px 0 0;
+    font-size: 14px;
+    line-height: 1.62;
+    color: var(--ink-muted);
+  }
+  .feat-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    margin-top: 2px;
+  }
+  .feat-dot {
+    position: relative;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .feat-dot::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    margin: -3px 0 0 -3px;
+    border-radius: 999px;
+    background: var(--line-strong);
+    transition: width 0.2s ease, margin-left 0.2s ease, background 0.2s ease;
+  }
+  .feat-dot.is-active::before {
+    width: 16px;
+    margin-left: -8px;
+    background: var(--accent);
+  }
 
   .note-card {
     margin-top: 12px;
@@ -887,11 +1086,16 @@
     .hero-actions { grid-template-columns: 1.25fr 1fr 1fr; grid-auto-flow: column; }
     .hero-actions-row { display: contents; }
     .hero-actions .btn { width: 100%; }
-    .menu-item { padding: 18px 20px 18px 22px; gap: 18px; }
-    .menu-illu--brow { width: 132px; }
-    .menu-illu--lash { width: 84px; }
-    .menu-illu--set  { width: 92px; }
-    .menu-name { font-size: 16px; }
+    .event-bar { padding: 10px 18px; font-size: 13.5px; }
+    .carousel { --card-w: 44%; --gap: 16px; }
+    .feat-card { padding: 20px 22px 22px; }
+    .feat-top { min-height: 74px; }
+    .feat-visual { width: 104px; height: 74px; }
+    .feat-name { font-size: 16px; }
+    .menu-card { --menu-pad: 22px; }
+    .menu-row { padding: 17px 0 16px; }
+    .menu-name { font-size: 15.5px; }
+    .menu-price { font-size: 17px; }
     .review-card { padding: 19px 21px 17px; }
     .review-card blockquote { font-size: 15px; }
     .map-actions { grid-template-columns: 1.25fr 1fr 1fr; }
@@ -904,11 +1108,13 @@
 
   @media (max-width: 359px) {
     .wrap { padding-left: 12px; padding-right: 12px; }
-    .menu-illu--brow { width: 88px; }
-    .menu-illu--lash { width: 60px; }
-    .menu-illu--set  { width: 64px; }
-    .menu-item { padding: 13px 12px 13px 14px; gap: 10px; }
-    .menu-price { font-size: 17.5px; }
+    .menu-card { --menu-pad: 14px; }
+    .menu-name { font-size: 14.5px; }
+    .menu-price { font-size: 15.5px; }
+    .feat-card { padding: 14px 14px 16px; }
+    .feat-visual { width: 76px; height: 64px; }
+    .feat-top { min-height: 64px; }
+    .feat-desc { font-size: 13.5px; }
   }
 </style>
 
@@ -945,6 +1151,12 @@
 </head>
 <body>
 <div class="wrap">
+
+  <!-- ───────── Top event bar ───────── -->
+  <a class="event-bar" href="#events" aria-label="12월 30일부터 1월까지 진행하는 네이버 플레이스 저장 이벤트 자세히 보기">
+    <span class="event-bar-dot" aria-hidden="true"></span>
+    <span class="event-bar-text"><strong class="event-bar-date">12월 30일 ~ 1월</strong> · 네이버 플레이스 저장하면 프리미엄 펌으로 무료 업그레이드 · <span class="event-bar-more">자세히 ›</span></span>
+  </a>
 
   <!-- ───────── Hero ───────── -->
   <header class="hero">
@@ -989,10 +1201,91 @@
     <a href="#menu">메뉴랑 가격</a>
     <a href="#reviews">손님 후기</a>
     <a href="#location">오시는 길</a>
-    <a href="#hours">쉬는 날·이벤트</a>
+    <a href="#events">쉬는 날·이벤트</a>
   </nav>
 
   <main>
+
+    <!-- ───────── Featured treatments ───────── -->
+    <section id="featured" aria-labelledby="featured-title">
+      <div class="feat-head">
+        <div class="sec-head">
+          <h2 class="sec-title" id="featured-title">대표 시술</h2>
+          <p class="sec-sub">옆으로 넘겨 보세요.</p>
+          <div class="sec-rule" aria-hidden="true"></div>
+        </div>
+        <span class="feat-count" id="featCount">01 / 04</span>
+      </div>
+
+      <div class="carousel" id="featCarousel" role="region" aria-label="대표 시술 카드" tabindex="0">
+        <article class="feat-card feat-card--sig">
+          <div class="feat-top">
+            <div class="feat-meta">
+              <span class="feat-num">01</span>
+              <span class="tag tag--sig">시그니처</span>
+            </div>
+            <div class="feat-visual" aria-hidden="true">
+              <img class="feat-illu" src="assets/illu-brow.webp" alt="" width="760" height="493" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <h3 class="feat-name">윤곽핏 수지기법 눈썹</h3>
+          <p class="feat-price">200,000<small>원</small></p>
+          <p class="feat-desc">얼굴형 보고 같이 모양 잡은 뒤에 수지기법으로 자연스럽게 채워드려요.</p>
+        </article>
+
+        <article class="feat-card">
+          <div class="feat-top">
+            <div class="feat-meta">
+              <span class="feat-num">02</span>
+              <span class="tag">속눈썹펌</span>
+            </div>
+            <div class="feat-visual" aria-hidden="true">
+              <img class="feat-illu" src="assets/illu-lash.webp" alt="" width="460" height="771" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <h3 class="feat-name">워터풀 보톡스 펌</h3>
+          <p class="feat-price">33,000<small>원</small></p>
+          <p class="feat-desc">영양 채우면서 눈매에 맞게 올려드리는 속눈썹펌이에요.</p>
+        </article>
+
+        <article class="feat-card feat-card--sig">
+          <div class="feat-top">
+            <div class="feat-meta">
+              <span class="feat-num">03</span>
+              <span class="tag tag--sig">SET</span>
+            </div>
+            <div class="feat-visual" aria-hidden="true">
+              <img class="feat-illu" src="assets/illu-set.webp?v=2" alt="" width="620" height="751" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <h3 class="feat-name">워터풀 보톡스 펌 + 얼굴 포인트 왁싱 SET</h3>
+          <p class="feat-price">53,000<small>원</small></p>
+          <p class="feat-desc">속눈썹펌이랑 눈썹·인중 왁싱 한 번에 받고 영양케어까지 들어가요.</p>
+        </article>
+
+        <article class="feat-card">
+          <div class="feat-top">
+            <div class="feat-meta">
+              <span class="feat-num">04</span>
+              <span class="tag tag--sig">SET</span>
+            </div>
+            <div class="feat-visual" aria-hidden="true">
+              <div class="feat-stamp"><span>남자</span><strong>세트</strong></div>
+            </div>
+          </div>
+          <h3 class="feat-name">남자 눈썹 + 코털 왁싱 SET</h3>
+          <p class="feat-price">30,000<small>원</small></p>
+          <p class="feat-desc">남자분들 눈썹이랑 코털 같이 정리하는 세트예요.</p>
+        </article>
+      </div>
+
+      <div class="feat-dots" id="featDots">
+        <button type="button" class="feat-dot is-active" aria-label="1번째 카드 보기"></button>
+        <button type="button" class="feat-dot" aria-label="2번째 카드 보기"></button>
+        <button type="button" class="feat-dot" aria-label="3번째 카드 보기"></button>
+        <button type="button" class="feat-dot" aria-label="4번째 카드 보기"></button>
+      </div>
+    </section>
 
     <!-- ───────── Menu ───────── -->
     <section id="menu" aria-labelledby="menu-title">
@@ -1009,80 +1302,57 @@
         <button type="button" class="tab" data-filter="wax" aria-pressed="false">왁싱·세트</button>
       </div>
 
-      <ul class="menu-list" id="menuList">
-        <li class="menu-item menu-item--feature" data-cat="brow">
-          <div class="menu-main">
-            <div class="menu-tags">
-              <span class="tag tag--sig">시그니처</span>
-              <span class="tag">눈썹문신</span>
+      <div class="menu-card">
+        <ul class="menu-list" id="menuList">
+          <li class="menu-row menu-row--feature" data-cat="brow">
+            <div class="menu-row-top">
+              <h3 class="menu-name">윤곽핏 수지기법 눈썹</h3>
+              <p class="menu-price">200,000<small>원</small></p>
             </div>
-            <h3 class="menu-name">윤곽핏 수지기법 눈썹</h3>
-            <p class="menu-desc">얼굴형 보고 같이 모양 잡은 뒤에 수지기법으로 자연스럽게 채워드려요.</p>
-            <p class="menu-price">200,000<small>원</small></p>
-          </div>
-          <img class="menu-illu menu-illu--brow" src="assets/illu-brow.webp" alt="눈썹 수채화 일러스트" width="760" height="493" loading="lazy" decoding="async">
-        </li>
+            <p class="menu-note"><span class="tag tag--sig">시그니처</span>눈썹문신 · 얼굴형 보고 같이 모양 잡아요</p>
+          </li>
 
-        <li class="menu-item" data-cat="lash">
-          <div class="menu-main">
-            <div class="menu-tags">
-              <span class="tag">속눈썹펌</span>
+          <li class="menu-row" data-cat="lash">
+            <div class="menu-row-top">
+              <h3 class="menu-name">워터풀 보톡스 펌</h3>
+              <p class="menu-price">33,000<small>원</small></p>
             </div>
-            <h3 class="menu-name">워터풀 보톡스 펌</h3>
-            <p class="menu-desc">영양 채우면서 눈매에 맞게 올려드리는 속눈썹펌이에요.</p>
-            <p class="menu-price">33,000<small>원</small></p>
-          </div>
-          <img class="menu-illu menu-illu--lash" src="assets/illu-lash.webp" alt="속눈썹 수채화 일러스트" width="460" height="771" loading="lazy" decoding="async">
-        </li>
+            <p class="menu-note">속눈썹펌 · 영양 채우면서 눈매에 맞게 올려요</p>
+          </li>
 
-        <li class="menu-item" data-cat="lash">
-          <div class="menu-main">
-            <div class="menu-tags">
-              <span class="tag">속눈썹펌</span>
-              <span class="tag">2인</span>
+          <li class="menu-row" data-cat="lash">
+            <div class="menu-row-top">
+              <h3 class="menu-name">워터풀 보톡스 펌 (2인)</h3>
+              <p class="menu-price">60,000<small>원</small></p>
             </div>
-            <h3 class="menu-name">워터풀 보톡스 펌 (2인)</h3>
-            <p class="menu-desc">두 분이 같이 오시면 조금 더 편한 가격으로 받으실 수 있어요.</p>
-            <p class="menu-price">60,000<small>원</small></p>
-          </div>
-        </li>
+            <p class="menu-note">속눈썹펌 · 2인 · 두 분 같이 오시면 더 편해요</p>
+          </li>
 
-        <li class="menu-item" data-cat="brow wax">
-          <div class="menu-main">
-            <div class="menu-tags">
-              <span class="tag">왁싱</span>
+          <li class="menu-row" data-cat="brow wax">
+            <div class="menu-row-top">
+              <h3 class="menu-name">퍼스널 디자인 눈썹왁싱</h3>
+              <p class="menu-price">20,000<small>원</small></p>
             </div>
-            <h3 class="menu-name">퍼스널 디자인 눈썹왁싱</h3>
-            <p class="menu-desc">얼굴에 맞게 모양 잡고 잔털까지 깔끔하게 정리해드려요.</p>
-            <p class="menu-price">20,000<small>원</small></p>
-          </div>
-        </li>
+            <p class="menu-note">눈썹왁싱 · 얼굴에 맞게 모양 잡고 잔털까지 정리</p>
+          </li>
 
-        <li class="menu-item" data-cat="lash wax">
-          <div class="menu-main">
-            <div class="menu-tags">
-              <span class="tag tag--sig">SET</span>
-              <span class="tag">영양케어 기본 포함</span>
+          <li class="menu-row menu-row--feature" data-cat="lash wax">
+            <div class="menu-row-top">
+              <h3 class="menu-name">워터풀 보톡스 펌 + 얼굴 포인트 왁싱 SET</h3>
+              <p class="menu-price">53,000<small>원</small></p>
             </div>
-            <h3 class="menu-name">워터풀 보톡스 펌 + 얼굴 포인트 왁싱 SET</h3>
-            <p class="menu-desc">속눈썹펌이랑 눈썹·인중 왁싱 한 번에 받고 영양케어까지 들어가요.</p>
-            <p class="menu-price">53,000<small>원</small></p>
-          </div>
-          <img class="menu-illu menu-illu--set" src="assets/illu-set.webp?v=2" alt="브러시와 에센스병 수채화 일러스트" width="620" height="751" loading="lazy" decoding="async">
-        </li>
+            <p class="menu-note"><span class="tag tag--sig">SET</span>영양케어 기본 포함 · 눈썹·인중 왁싱</p>
+          </li>
 
-        <li class="menu-item" data-cat="wax">
-          <div class="menu-main">
-            <div class="menu-tags">
-              <span class="tag tag--sig">SET</span>
-              <span class="tag">남성</span>
+          <li class="menu-row" data-cat="wax">
+            <div class="menu-row-top">
+              <h3 class="menu-name">남자 눈썹 + 코털 왁싱 SET</h3>
+              <p class="menu-price">30,000<small>원</small></p>
             </div>
-            <h3 class="menu-name">남자 눈썹 + 코털 왁싱 SET</h3>
-            <p class="menu-desc">남자분들 눈썹이랑 코털 같이 정리하는 세트예요.</p>
-            <p class="menu-price">30,000<small>원</small></p>
-          </div>
-        </li>
-      </ul>
+            <p class="menu-note"><span class="tag tag--sig">SET</span>남자 왁싱 · 눈썹이랑 코털 같이 정리해요</p>
+          </li>
+        </ul>
+      </div>
 
       <div class="note-card">
         <p><strong>반영구 수정이나 잔흔 제거·커버업</strong>은 상태 보고 말씀드려요.</p>
@@ -1224,7 +1494,7 @@
     </section>
 
     <!-- ───────── Hours & Events ───────── -->
-    <section id="hours" aria-labelledby="hours-title">
+    <section id="events" aria-labelledby="hours-title">
       <div class="sec-head">
         <h2 class="sec-title" id="hours-title">쉬는 날이랑 이벤트</h2>
         <div class="sec-rule" aria-hidden="true"></div>
@@ -1345,7 +1615,7 @@
 (function () {
   /* Menu category filter */
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
-  var items = Array.prototype.slice.call(document.querySelectorAll('.menu-item'));
+  var items = Array.prototype.slice.call(document.querySelectorAll('.menu-row'));
   tabs.forEach(function (tab) {
     tab.addEventListener('click', function () {
       var f = tab.getAttribute('data-filter');
@@ -1417,6 +1687,49 @@
       done(fallbackCopy(text));
     }
   });
+
+  /* Featured treatments carousel (scroll-snap, dots + counter) */
+  var carousel = document.getElementById('featCarousel');
+  if (carousel) {
+    var featCards = Array.prototype.slice.call(carousel.querySelectorAll('.feat-card'));
+    var featDots = Array.prototype.slice.call(document.querySelectorAll('.feat-dot'));
+    var featCount = document.getElementById('featCount');
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    var featStep = function () {
+      if (featCards.length > 1) { return featCards[1].offsetLeft - featCards[0].offsetLeft; }
+      return featCards[0] ? featCards[0].offsetWidth : 0;
+    };
+    var two = function (n) { return (n < 10 ? '0' : '') + n; };
+    var featIndex = function () {
+      var s = featStep();
+      if (!s) { return 0; }
+      var max = carousel.scrollWidth - carousel.clientWidth;
+      if (max > 0 && carousel.scrollLeft >= max - 2) { return featCards.length - 1; }
+      return Math.max(0, Math.min(featCards.length - 1, Math.round(carousel.scrollLeft / s)));
+    };
+    var syncFeat = function () {
+      var i = featIndex();
+      featDots.forEach(function (d, di) { d.classList.toggle('is-active', di === i); });
+      if (featCount) { featCount.textContent = two(i + 1) + ' / ' + two(featCards.length); }
+    };
+
+    var featTick = false;
+    carousel.addEventListener('scroll', function () {
+      if (featTick) { return; }
+      featTick = true;
+      window.requestAnimationFrame(function () { featTick = false; syncFeat(); });
+    }, { passive: true });
+
+    featDots.forEach(function (d, di) {
+      d.addEventListener('click', function () {
+        carousel.scrollTo({ left: di * featStep(), behavior: reduceMotion ? 'auto' : 'smooth' });
+      });
+    });
+
+    window.addEventListener('resize', syncFeat);
+    syncFeat();
+  }
 
   /* Active section highlight in the sticky nav */
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-strip a'));
