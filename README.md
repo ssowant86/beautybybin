@@ -9,6 +9,7 @@
 ## 구성
 
 - `index.html` — 페이지 본문 (HTML + CSS + JavaScript 단일 파일)
+- `class/index.html` — 수강 안내 별도 페이지 (https://ssowant86.github.io/beautybybin/class/)
 - `assets/illu-brow.webp`, `assets/illu-lash.webp`, `assets/illu-set.webp` — 메뉴 섹션용 수채화 일러스트
 - `assets/og-image.png` — 카카오톡·인스타그램 공유 미리보기 이미지 (1200×630)
 - `assets/favicon.svg`, `assets/apple-touch-icon.png` — 아이콘

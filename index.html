@@ -226,6 +226,26 @@
     letter-spacing: 0;
   }
 
+  .hero-class-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 44px;
+    margin: 12px 0 0;
+    padding: 0 16px;
+    border-radius: 999px;
+    background: var(--accent-wash);
+    border: 1px solid var(--line-strong);
+    color: var(--accent-deep);
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+  .hero-class-link:hover { background: var(--accent-soft); }
+  .hero-class-link:active { transform: scale(0.97); }
+  .hero-class-link .chev { font-size: 16px; line-height: 1; color: var(--accent); }
+
   /* ───────── Buttons ───────── */
   .btn {
     display: inline-flex;
@@ -960,6 +980,7 @@
       </div>
 
       <p class="hero-note">예약제로 받고 있고, 건물 안에 무료로 주차하실 수 있어요.</p>
+      <a class="hero-class-link" href="./class/">수강 안내 <span class="chev" aria-hidden="true">›</span></a>
     </div>
   </header>
 
@@ -1252,6 +1273,15 @@
       </div>
 
       <ul class="link-list">
+        <li>
+          <a class="link-card" href="./class/">
+            <span class="link-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5h4.6a2.4 2.4 0 0 1 2.4 2.4v10.6a1.7 1.7 0 0 0-1.7-1.7H5V5.5Z"/><path d="M19 5.5h-4.6A2.4 2.4 0 0 0 12 7.9v10.6a1.7 1.7 0 0 1 1.7-1.7H19V5.5Z"/></svg>
+            </span>
+            <span class="link-text"><strong>수강 안내</strong><small>과정·일정 안내 준비 중이에요</small></span>
+            <span class="chev" aria-hidden="true">›</span>
+          </a>
+        </li>
         <li>
           <a class="link-card" href="https://www.instagram.com/beautyby_bin/" target="_blank" rel="noopener">
             <span class="link-badge" aria-hidden="true">
