@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#F5F1F9">
+<meta name="theme-color" content="#FBF8F3">
 <title>뷰티바이빈 Beauty By Bin | 구미 산동읍 눈썹문신·속눈썹펌·왁싱</title>
 <meta name="description" content="구미 산동에 있는 작은 뷰티숍 뷰티바이빈이에요. 눈썹문신, 속눈썹펌, 눈썹·얼굴 왁싱을 하고 있어요. 메뉴랑 가격, 손님 후기, 오시는 길을 둘러보시고 네이버 예약으로 편하게 예약해 주세요.">
 <link rel="canonical" href="https://ssowant86.github.io/beautybybin/">
@@ -17,7 +17,7 @@
 <meta property="og:title" content="뷰티바이빈 Beauty By Bin | 구미 산동 뷰티숍">
 <meta property="og:description" content="구미 산동에 있는 작은 뷰티숍이에요. 눈썹문신 · 속눈썹펌 · 눈썹·얼굴 왁싱해요. ★ 5.0 · 방문자 리뷰 141">
 <meta property="og:url" content="https://ssowant86.github.io/beautybybin/">
-<meta property="og:image" content="https://ssowant86.github.io/beautybybin/assets/og-image.png?v=2">
+<meta property="og:image" content="https://ssowant86.github.io/beautybybin/assets/og-image.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="뷰티바이빈 Beauty By Bin — 구미 산동에 있는 작은 뷰티숍, ★ 5.0 방문자 리뷰 141">
@@ -25,7 +25,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="뷰티바이빈 Beauty By Bin | 구미 산동 뷰티숍">
 <meta name="twitter:description" content="구미 산동에 있는 작은 뷰티숍이에요. 눈썹문신 · 속눈썹펌 · 눈썹·얼굴 왁싱해요.">
-<meta name="twitter:image" content="https://ssowant86.github.io/beautybybin/assets/og-image.png?v=2">
+<meta name="twitter:image" content="https://ssowant86.github.io/beautybybin/assets/og-image.png?v=3">
 
 <!-- Fonts: Noto Sans KR only -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,20 +34,21 @@
 
 <style>
   :root {
-    --bg: #F5F1F9;
+    --bg: #FBF8F3;
     --surface: #FFFFFF;
-    --surface-soft: #EDE7F4;
-    --accent-wash: #F1EBF8;
-    --ink: #241C2E;
-    --ink-muted: #5C5268;
-    --accent: #6A4C8A;
-    --accent-deep: #4E346B;
-    --accent-soft: #E5DCF0;
-    --line: rgba(36, 28, 46, 0.12);
-    --line-soft: rgba(36, 28, 46, 0.07);
-    --line-strong: rgba(106, 76, 138, 0.32);
-    --shadow: 0 18px 42px rgba(48, 32, 68, 0.08);
-    --shadow-sm: 0 6px 18px rgba(48, 32, 68, 0.06);
+    --surface-soft: #F4EDE5;
+    --accent-wash: #F4E6E9;
+    --accent-tint-ink: #5A1622;
+    --ink: #2A2120;
+    --ink-muted: #655755;
+    --accent: #6D1D2B;
+    --accent-deep: #531520;
+    --accent-soft: #EBD6DA;
+    --line: rgba(42, 33, 32, 0.08);
+    --line-soft: rgba(42, 33, 32, 0.05);
+    --line-strong: rgba(109, 29, 43, 0.28);
+    --shadow: 0 1px 2px rgba(42, 33, 32, 0.04);
+    --shadow-sm: 0 1px 2px rgba(42, 33, 32, 0.03);
     --radius-lg: 28px;
     --radius: 22px;
     --radius-sm: 14px;
@@ -81,10 +82,6 @@
 
   body {
     min-height: 100vh;
-    background-image:
-      radial-gradient(ellipse 95% 420px at 50% -90px, rgba(145, 110, 185, 0.20), transparent 72%),
-      radial-gradient(ellipse 65% 380px at 100% 38%, rgba(210, 190, 232, 0.16), transparent 72%);
-    background-repeat: no-repeat;
   }
 
   a { color: inherit; }
@@ -132,7 +129,7 @@
     width: 360px;
     height: 300px;
     transform: translateX(-50%);
-    background: radial-gradient(closest-side, rgba(145, 110, 185, 0.20), transparent);
+    background: radial-gradient(closest-side, rgba(109, 29, 43, 0.045), transparent);
     pointer-events: none;
   }
   .hero-inner { position: relative; z-index: 1; }
@@ -202,14 +199,14 @@
     border-radius: 999px;
     background: var(--accent-wash);
     border: 1px solid var(--line-strong);
-    color: var(--accent-deep);
+    color: var(--accent-tint-ink);
     font-size: 13.5px;
     font-weight: 600;
     text-decoration: none;
     transition: background 0.15s ease, transform 0.15s ease;
   }
   .rating-badge .star { color: var(--accent); font-size: 14px; }
-  .rating-badge strong { font-weight: 700; color: var(--accent-deep); }
+  .rating-badge strong { font-weight: 700; color: var(--accent-tint-ink); }
   .rating-badge .dot { color: var(--accent); opacity: 0.7; }
   .rating-badge .chev { font-size: 16px; line-height: 1; color: var(--accent); margin-left: 1px; }
   .rating-badge:hover { background: var(--accent-soft); }
@@ -236,7 +233,7 @@
     border-radius: 999px;
     background: var(--accent-wash);
     border: 1px solid var(--line-strong);
-    color: var(--accent-deep);
+    color: var(--accent-tint-ink);
     font-size: 13.5px;
     font-weight: 600;
     text-decoration: none;
@@ -253,18 +250,20 @@
     gap: 9px;
     min-height: 44px;
     margin: 0 0 10px;
-    padding: 10px 15px;
+    padding: 10px 15px 10px 14px;
     border-radius: 16px;
-    background: var(--surface-soft);
-    border: 1px solid var(--line-strong);
-    color: var(--accent-deep);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    box-shadow: var(--shadow-sm);
+    color: var(--accent-tint-ink);
     font-size: 13px;
     font-weight: 500;
     line-height: 1.55;
     text-decoration: none;
     transition: background 0.15s ease, transform 0.15s ease;
   }
-  .event-bar:hover { background: var(--accent-soft); }
+  .event-bar:hover { background: var(--accent-wash); }
   .event-bar:active { transform: scale(0.99); }
   .event-bar-dot {
     flex: 0 0 auto;
@@ -301,16 +300,16 @@
     background: var(--accent);
     color: #FFFFFF;
     border-color: var(--accent);
-    box-shadow: 0 8px 20px rgba(106, 76, 138, 0.24);
+    box-shadow: 0 1px 2px rgba(42, 33, 32, 0.08);
   }
   .btn-primary:hover { background: var(--accent-deep); border-color: var(--accent-deep); }
 
   .btn-ghost {
-    background: var(--accent-wash);
+    background: var(--surface);
     color: var(--ink);
     border-color: var(--line);
   }
-  .btn-ghost:hover { background: var(--accent-soft); border-color: var(--line-strong); }
+  .btn-ghost:hover { background: var(--surface-soft); border-color: var(--line-strong); }
 
   .btn-block { width: 100%; }
   .btn-sm { min-height: 44px; font-size: 14px; padding: 8px 14px; }
@@ -352,8 +351,8 @@
   }
   .nav-strip a:hover { color: var(--accent-deep); }
   .nav-strip a.is-active {
-    background: var(--accent-soft);
-    color: var(--accent-deep);
+    background: var(--accent-wash);
+    color: var(--accent-tint-ink);
   }
 
   /* ───────── Sections ───────── */
@@ -451,7 +450,7 @@
     margin: 0 calc(var(--menu-pad) * -1);
     padding-left: var(--menu-pad);
     padding-right: var(--menu-pad);
-    background: linear-gradient(90deg, rgba(229, 220, 240, 0.42) 0%, rgba(229, 220, 240, 0) 78%);
+    background: linear-gradient(90deg, rgba(109, 29, 43, 0.05) 0%, rgba(109, 29, 43, 0) 78%);
   }
   .menu-row-top {
     display: flex;
@@ -488,7 +487,7 @@
     font-size: 11px;
     font-weight: 600;
     line-height: 1.45;
-    color: var(--accent-deep);
+    color: var(--accent-tint-ink);
     letter-spacing: 0.01em;
     white-space: nowrap;
   }
@@ -620,7 +619,7 @@
     line-height: 1.15;
   }
   .feat-stamp span { font-size: 10.5px; font-weight: 600; color: var(--accent); }
-  .feat-stamp strong { font-size: 14.5px; font-weight: 700; color: var(--accent-deep); }
+  .feat-stamp strong { font-size: 14.5px; font-weight: 700; color: var(--accent-tint-ink); }
   .feat-name {
     margin: 6px 0 0;
     font-size: 15.5px;
@@ -788,7 +787,7 @@
     border: 1px solid var(--line-soft);
     font-size: 11px;
     font-weight: 600;
-    color: var(--accent-deep);
+    color: var(--accent-tint-ink);
     white-space: nowrap;
   }
   .review-card blockquote {
@@ -883,7 +882,7 @@
     overflow: hidden;
   }
   .event-card--live {
-    background: linear-gradient(165deg, #FFFFFF 0%, #F6F0FB 100%);
+    background: linear-gradient(165deg, #FFFFFF 0%, #FBF3F3 100%);
     border-color: var(--line-strong);
   }
   .event-card--live::after {
@@ -894,7 +893,7 @@
     width: 130px;
     height: 130px;
     border-radius: 50%;
-    background: radial-gradient(closest-side, rgba(145, 110, 185, 0.20), transparent);
+    background: radial-gradient(closest-side, rgba(109, 29, 43, 0.06), transparent);
     pointer-events: none;
   }
   .event-head {
@@ -926,7 +925,7 @@
   }
   .event-badge--soon {
     background: var(--accent-wash);
-    color: var(--accent-deep);
+    color: var(--accent-tint-ink);
     border: 1px solid var(--line-strong);
   }
   .event-badge--soon::before { background: var(--accent); }
@@ -971,7 +970,7 @@
     text-decoration: none;
     transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
   }
-  .link-card:hover { border-color: var(--line-strong); background: #FDFBFF; }
+  .link-card:hover { border-color: var(--line-strong); background: #FBF8F3; }
   .link-card:active { transform: scale(0.985); }
   .link-badge {
     flex: 0 0 auto;
@@ -1050,7 +1049,7 @@
     font-size: 13.5px;
     font-weight: 600;
     text-align: center;
-    box-shadow: 0 12px 30px rgba(36, 28, 46, 0.28);
+    box-shadow: 0 12px 30px rgba(42, 33, 32, 0.20);
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.2s ease, transform 0.2s ease;
@@ -1068,7 +1067,7 @@
     grid-template-columns: 1fr 1.7fr;
     gap: 8px;
     padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
-    background: rgba(245, 241, 249, 0.92);
+    background: rgba(251, 248, 243, 0.92);
     -webkit-backdrop-filter: blur(16px);
     backdrop-filter: blur(16px);
     border-top: 1px solid var(--line);
@@ -1129,7 +1128,7 @@
   "alternateName": "Beauty By Bin",
   "description": "구미 산동에 있는 작은 뷰티숍. 눈썹문신(윤곽핏 수지기법), 속눈썹펌, 눈썹·얼굴 왁싱.",
   "url": "https://ssowant86.github.io/beautybybin/",
-  "image": "https://ssowant86.github.io/beautybybin/assets/og-image.png?v=2",
+  "image": "https://ssowant86.github.io/beautybybin/assets/og-image.png?v=3",
   "telephone": "+82-507-1360-4753",
   "priceRange": "₩₩",
   "address": {
